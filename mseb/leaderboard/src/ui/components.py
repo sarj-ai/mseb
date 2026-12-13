@@ -394,11 +394,13 @@ def create_leaderboard_table(
   return gr.DataFrame(
       **table_payload(df, header_labels),
       interactive=False,
+      # No fullscreen / copy toolbar (Gradio 6 shows both by default); it adds
+      # an empty-looking strip above the table. CSV export covers copying.
+      buttons=[],
       pinned_columns=pinned_columns,
       elem_classes=(
-          ["leaderboard-table", "mseb-ranked-table"]
-          if ranked
-          else ["leaderboard-table"]
+          ["leaderboard-table", f"mseb-pin-{pinned_columns}"]
+          + (["mseb-ranked-table"] if ranked else [])
       ),
       # High cap so Gradio buffers enough rows; CSS bounds the visible height
       # to the viewport (see .leaderboard-table in styles.py).
