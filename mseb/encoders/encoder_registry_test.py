@@ -63,6 +63,7 @@ class EncoderRegistryTest(parameterized.TestCase):
       "nova_mme_or_nova_mme",
       "nova_mme_1024_or_nova_mme_1024",
       "raw_spectrogram_25ms_10ms_mean",
+      "sarj_stt_v2",
   )
   def test_load_encoder(self, name):
     meta = encoder_registry.get_encoder_metadata(name)
